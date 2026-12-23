@@ -206,7 +206,7 @@ const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),faixa=(x,a,b)=>lim((x-a)/(b-a))
 
 /* ---------- filme ---------- */
 // cada parte: pasta dos quadros, primeiro e último quadro, onde começa e termina na rolagem
-const TOTAL={'praia': 110, 'delegacia': 1, 'floresta': 49, 'casa': 40},SUBIDA=13;
+const TOTAL={'praia': 110, 'delegacia': 73, 'floresta': 49, 'casa': 40},SUBIDA=13;
 const PARTES=[
   {d:'praia',a:SUBIDA,b:62,i:0,f:.28},
   {d:'delegacia',a:0,b:TOTAL.delegacia-1,i:.28,f:.46},
@@ -278,7 +278,7 @@ function quadro(t){
     if(q!==ult){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,q);ult=q}
     lx+=(mx-lx)*.07;ly+=(my-ly)*.07;const s=calmo?0:1;
     gl.uniform2f(U.r,w,h);gl.uniform2f(U.m,s*(lx*.05+Math.sin(t/1900)*.004),s*(ly*.05+Math.sin(t/1250)*.005));
-    gl.uniform1f(U.g,g);gl.uniform1f(U.t,(t/1000)%100);gl.uniform1f(U.z,TOTAL[p.d]===1?.93-.34*x:.93);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.uniform1f(U.g,g);gl.uniform1f(U.t,(t/1000)%100);gl.uniform1f(U.z,.93);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   // o título fica parado no mundo e você passa por dentro dele
   const v=faixa(P,0,.085);titulo.style.transform=calmo?'':`scale(${1/(1-v*.9)})`;mostra(titulo,1-faixa(v,.62,1));
