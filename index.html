@@ -21,7 +21,7 @@
 <link rel="preload" as="fetch" crossorigin href="maos/m/000.webp" media="(max-width:699px),(max-height:699px)">
 <link rel="preload" as="fetch" crossorigin href="maos/g/000.webp" media="(min-width:700px) and (min-height:700px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Roboto+Mono:wght@500&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <noscript><style>video{display:none!important}noscript{display:block;order:-1}.fitas noscript img{width:100%;aspect-ratio:16/9;object-fit:cover}.fitas .larga noscript img{aspect-ratio:21/9}</style></noscript>
 </head>
@@ -40,7 +40,6 @@
     <img class="fundo" id="fundo" src="img/fundo.webp" width="1920" height="1080" alt="Trilha na floresta com neblina, vista pela câmera corporal">
     <div class="nevoa" aria-hidden="true"></div>
     <h1 class="titulo" id="titulo"><span class="l1">UNIDADE</span> <span class="l2">07</span></h1>
-    <div class="ver v1" id="v1" aria-hidden="true">V1</div>
     <div class="ver v2" id="v2" aria-hidden="true">V2</div>
     <canvas class="maos" id="maos" aria-hidden="true"></canvas>
     <div class="lente" aria-hidden="true"></div>
@@ -55,9 +54,18 @@
     </div>
     <button class="tecla-r" id="recarrega" type="button"><kbd>R</kbd><span>Recarregar</span></button>
 
-    <p class="legenda" data-de=".10" data-ate=".40">Sai a V1.</p>
-    <p class="legenda" data-de=".47" data-ate=".70">Entra a V2.</p>
-    <p class="legenda" data-de=".78" data-ate="2">Ferrolho puxado. <a href="#novidades">Veja o que mudou</a></p>
+    <!-- a primeira versão, com o visual que ela tinha -->
+    <div class="velho" id="v1" aria-hidden="true">
+      <canvas id="filme"></canvas>
+      <div class="visor"><span><i></i>REC</span><span><time id="hora">06:32:00</time><em><b></b></em></span></div>
+      <p class="nome">BODYCAM</p>
+      <div class="cap"><b>V1</b><strong>A primeira versão</strong><span>O jogo ainda se chamava Bodycam.</span></div>
+      <div class="fita" id="fita"><span>06:32<u>Primeiro turno</u></span><span>07:25<u>Desaparecido na mata</u></span><span>09:10<u>A casa branca</u></span><span>16:48<u>O navio na baía</u></span></div>
+      <div class="tubo" id="tubo"></div>
+    </div>
+    <p class="legenda" data-de=".495" data-ate=".62">Sai a V1.</p>
+    <p class="legenda" data-de=".64" data-ate=".79">Entra a V2.</p>
+    <p class="legenda" data-de=".83" data-ate="2">Ferrolho puxado. <a href="#novidades">Veja o que mudou</a></p>
     <div class="trilho" aria-hidden="true"><i id="trilho"></i></div>
   </div>
 </section>
