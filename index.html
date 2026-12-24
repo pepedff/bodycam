@@ -3,336 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BODYCAM: um turno visto pela câmera do policial</title>
-<meta name="description" content="Jogo grátis para Windows. Você é o policial da Unidade 07 e tem um dia para achar um guarda florestal desaparecido.">
-<meta name="theme-color" content="#050708">
+<title>UNIDADE 07 V2: jogo grátis de câmera corporal para Windows</title>
+<meta name="description" content="A segunda versão de UNIDADE 07 chegou: recarga refeita, floresta e praia novas, menu novo e salas online por código. Grátis para Windows.">
+<meta name="theme-color" content="#0b100e">
+<link rel="canonical" href="https://pepedff.github.io/bodycam/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="BODYCAM">
-<meta property="og:description" content="Vista a farda, ligue a câmera e encontre o guarda desaparecido. Grátis para Windows.">
+<meta property="og:title" content="UNIDADE 07 V2">
+<meta property="og:description" content="Sai a V1, entra a V2. Jogo de tiro visto pela câmera no peito do policial. Grátis para Windows.">
 <meta property="og:url" content="https://pepedff.github.io/bodycam/">
-<meta property="og:image" content="https://pepedff.github.io/bodycam/img/compartilhar.jpg">
+<meta property="og:image" content="https://pepedff.github.io/bodycam/img/compartilhar-v2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23050708'/><circle cx='16' cy='16' r='8' fill='%23e5392f'/></svg>">
-<link rel="preload" as="image" href="img/abertura.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ff6b1a'/><text x='16' y='23' font-family='Arial Narrow,Arial' font-weight='900' font-size='20' text-anchor='middle' fill='%23120a05'>07</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="image" href="img/fundo.webp" fetchpriority="high">
+<link rel="preload" as="fetch" crossorigin href="maos/m/000.webp" media="(max-width:699px),(max-height:699px)">
+<link rel="preload" as="fetch" crossorigin href="maos/g/000.webp" media="(min-width:700px) and (min-height:700px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--noite:#050708;--placa:#0e1417;--linha:#26333a;--papel:#f6f4ee;--nevoa:#b3c1c6;--ambar:#ffb04a;--rec:#ff4a3d;--lado:clamp(20px,5vw,88px);--mono:"Roboto Mono",ui-monospace,monospace;--sai:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;margin:0}
-html{background:var(--noite);color-scheme:dark}
-body{font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--papel);overflow-x:clip}
-img{display:block;width:100%;height:auto}
-a{color:inherit}button{font:inherit;color:inherit}
-h1,h2,h3{font-stretch:112%;font-weight:750;line-height:1;text-wrap:balance}
-p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--ambar);outline-offset:4px;border-radius:4px}
-
-/* visor da câmera */
-.visor{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--lado);font:500 .875rem/1 var(--mono);font-variant-numeric:tabular-nums;background:linear-gradient(#050708d9,#05070800);pointer-events:none}
-.visor.cheio{background:var(--noite)}
-.visor>div{display:flex;align-items:center;gap:12px}
-.visor i{width:11px;height:11px;border-radius:50%;background:var(--rec);animation:rec 1.6s steps(2,jump-none) infinite}
-@keyframes rec{to{opacity:.15}}
-.pilha{width:27px;height:13px;border:1.5px solid var(--papel);border-radius:3px;padding:1.5px}
-.pilha b{display:block;height:100%;width:var(--carga,100%);background:#9be08a}
-#som{pointer-events:auto;min-height:44px;padding:0 16px;margin-block:-10px;border:1.5px solid #ffffff59;border-radius:6px;background:#05070899;font:500 .875rem/1 var(--mono);cursor:pointer}
-#som:hover{border-color:var(--papel)}#som[aria-pressed=true]{background:var(--ambar);border-color:var(--ambar);color:#1b1002}
-
-/* filme: a rolagem faz o policial andar */
-.filme{position:relative;height:1180vh}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noite) url(img/abertura.webp) 50%/cover;isolation:isolate}
-.palco canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.palco:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050708f2,#05070800 46%);opacity:var(--abre,1)}
-.palco:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050708eb,#05070899 26%,#05070800 54%);opacity:var(--cap,0)}
-h1{position:absolute;left:0;right:0;top:15svh;text-align:center;font-size:clamp(2.4rem,14.4vw,15.5rem);font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:.84;transform-origin:50% 50%}
-h1 span{display:inline-block;animation:letra .9s var(--sai) both;animation-delay:calc(.12s + var(--n)*45ms)}
-@keyframes letra{from{transform:translateY(38%) scale(1.25);filter:blur(16px)}to{transform:none;filter:none}}
-.chamada{position:absolute;inset:auto var(--lado) 12svh;display:flex;justify-content:space-between;align-items:end;gap:28px 40px;flex-wrap:wrap}
-.chamada p{max-width:27rem;font-size:clamp(1.1rem,1.5vw,1.3rem)}
-.chamada small{display:block;margin-top:12px;color:var(--nevoa);font-size:.9375rem}
-.acoes{display:flex;flex-wrap:wrap;gap:14px}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:6px;background:var(--ambar);color:#1b1002;font:700 1.0625rem/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
-.bt:hover{background:#ffc677}.bt:active{transform:scale(.97)}
-.bt.leve{background:#0e1417cc;color:var(--papel);box-shadow:inset 0 0 0 1.5px #60737b}.bt.leve:hover{background:#1c282d}
-.fala{position:absolute;left:50%;bottom:17svh;transform:translateX(-50%);width:max-content;max-width:calc(100% - var(--lado)*2);padding:14px 24px;background:#050708cc;border-radius:4px;font-size:clamp(1.2rem,2.4vw,2rem);line-height:1.3;text-align:center;opacity:0;visibility:hidden}
-.cap{position:absolute;left:var(--lado);bottom:17svh;max-width:min(29rem,calc(100% - var(--lado)*2));opacity:0;visibility:hidden}
-.cap time{display:block;font:500 clamp(4rem,10.5vw,10rem)/.9 var(--mono);letter-spacing:-.075em;margin-left:-.05em;color:var(--ambar);font-variant-numeric:tabular-nums}
-.cap h2{font-size:clamp(1.8rem,3.4vw,3.1rem);margin:20px 0 14px;letter-spacing:-.015em}
-.cap p{font-size:1.125rem;color:#dfe6e6}
-.fita{position:absolute;inset:auto var(--lado) 3svh;display:grid;grid-template-columns:repeat(4,1fr) ;height:44px;padding-left:0}
-.fita:before,.fita:after{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:#ffffff40;border-radius:2px}
-.fita:after{background:var(--ambar);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-.fita a{position:relative;z-index:1;padding-top:20px;font:500 .875rem/1.4 var(--mono);text-decoration:none;color:#dfe6e6;white-space:nowrap;text-shadow:0 1px 6px #000}
-.fita a:before{content:"";position:absolute;left:0;top:0;width:3px;height:17px;background:var(--papel)}
-.fita a:hover,.fita a[aria-current]{color:var(--ambar)}.fita a:hover:before,.fita a[aria-current]:before{background:var(--ambar)}
-.fita span{font-family:Archivo,sans-serif;margin-left:9px}
-
-section{padding:clamp(80px,12vw,168px) var(--lado) 0}
-section h2{font-size:clamp(2.1rem,5.6vw,5rem);letter-spacing:-.022em}
-.intro{max-width:36rem;margin-top:20px;color:var(--nevoa);font-size:1.15rem}
-
-/* voz de prisão */
-.voz{position:relative;min-height:100svh;display:grid;align-items:end;padding-block:110px clamp(48px,9vh,96px);isolation:isolate;overflow:hidden}
-.voz>img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;z-index:-2}
-.voz:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#050708,#05070800 22%),linear-gradient(0deg,#050708 4%,#050708b3 38%,#05070800 72%)}
-.voz.grita>img{animation:treme .55s linear}
-@keyframes treme{0%,100%{transform:none}12%{transform:translate(-1.4%,1%) rotate(-.5deg) scale(1.03)}28%{transform:translate(1.3%,-.9%) rotate(.45deg) scale(1.03)}46%{transform:translate(-.9%,-.6%) rotate(-.25deg)}66%{transform:translate(.6%,.4%)}84%{transform:translate(-.2%,.2%)}}
-.radio{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-top:34px}
-#grito{flex:none;width:104px;height:104px;border:0;border-radius:16px;background:var(--ambar);color:#1b1002;box-shadow:0 9px 0 #9a5f12;font:500 3rem/1 var(--mono);cursor:pointer;transition:transform .08s,box-shadow .08s}
-#grito:hover{background:#ffc677}#grito:active,.grita #grito{transform:translateY(7px);box-shadow:0 2px 0 #9a5f12}
-#onda{flex:1;min-width:0;max-width:620px;height:96px}
-.radio+p{margin-top:24px;min-height:3.2em;max-width:36rem;color:#dfe6e6}
-
-/* modos */
-.modos{display:flex;gap:12px;margin-top:clamp(36px,5vw,64px);height:min(68vh,640px)}
-.modos article{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:18px;display:flex;align-items:end;isolation:isolate;transition:flex-grow .6s var(--sai)}
-.modos article:hover,.modos article:focus-within{flex-grow:2.1}
-.modos img{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2;transition:transform .9s var(--sai)}
-.modos article:hover img{transform:scale(1.06)}
-.modos article:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050708f0,#05070800 62%)}
-.modos div{padding:28px;width:min(25rem,100%)}.modos h3{font-size:clamp(1.5rem,2.3vw,2.2rem);margin-bottom:10px}.modos p{color:#dfe6e6}
-
-/* teclado */
-.teclado{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,100px);align-items:center}
-.dito{margin-top:28px;font:500 clamp(1.5rem,3.2vw,2.7rem)/1.2 var(--mono);letter-spacing:-.04em;color:var(--ambar);min-height:2.4em}
-.teclas{display:grid;gap:10px}
-.teclas div{display:flex;gap:10px}
-.teclas button{width:clamp(50px,5.6vw,84px);height:clamp(50px,5.6vw,84px);border:0;border-radius:11px;background:#1a252a;box-shadow:inset 0 0 0 1px #4a5d65,0 6px 0 #0a1013;font:500 1.15rem/1 var(--mono);cursor:pointer;transition:transform .08s,box-shadow .08s,background .12s}
-.teclas .larga{width:clamp(80px,9vw,134px)}
-.teclas button:hover{background:#2a3a41}
-.teclas button.on{background:var(--ambar);color:#1b1002;transform:translateY(5px);box-shadow:0 1px 0 #9a5f12}
-
-/* baixar */
-.baixar{margin-top:clamp(80px,12vw,168px);padding-block:clamp(64px,9vw,120px);background:var(--placa);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
-.baixar .acoes{margin-top:30px}
-.aviso{margin-top:18px;color:var(--nevoa);font-size:.9375rem;min-height:1.5em}
-.baixar ol{padding-left:1.3em;display:grid;gap:16px}.baixar ol li::marker{color:var(--ambar);font-weight:700}
-.baixar h3{font-size:1.35rem;margin-bottom:20px}.baixar ol+h3{margin-top:44px}
-.baixar ul{list-style:none;padding:0;color:var(--nevoa);display:grid;gap:8px}
-footer{padding:44px var(--lado) 60px;color:var(--nevoa);font-size:.9375rem;display:grid;gap:10px;max-width:calc(62rem + var(--lado)*2)}
-
-@media(max-width:820px){
- .filme{height:980vh}
- h1{top:17svh}
- .palco:after{background:linear-gradient(180deg,#050708eb,#050708a6 38%,#05070800 62%)}
- .cap{bottom:auto;top:11svh}
- .chamada{bottom:13svh}.acoes{width:100%}.acoes .bt{flex:1 1 100%}
- .fita span{display:none}
- .modos{flex-direction:column;height:auto}.modos article{min-height:270px;flex:none}
- .teclado,.baixar{grid-template-columns:minmax(0,1fr)}
- .voz>img{object-position:20% 50%}
- #grito{width:84px;height:84px;font-size:2.4rem}
-}
-@media(max-height:560px){.chamada p{display:none}.cap time{font-size:3.4rem}.cap h2{margin:10px 0 6px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<noscript><style>video{display:none!important}noscript{display:block;order:-1}.fitas noscript img{width:100%;aspect-ratio:16/9;object-fit:cover}.fitas .larga noscript img{aspect-ratio:21/9}</style></noscript>
 </head>
 <body>
-<div class="visor"><div aria-hidden="true"><i></i>REC</div><div><button id="som" type="button" aria-pressed="false">Ligar som</button><span id="hora" aria-hidden="true">06:32:00</span><span class="pilha" aria-hidden="true"><b></b></span></div></div>
+<a class="pular" href="#novidades">Pular para as novidades</a>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Unidade 07, início"><b>07</b><span>Unidade 07</span></a>
+  <nav aria-label="Seções"><a href="#novidades">Novidades</a><a href="#online">Online</a><a href="#locais">Locais</a><a href="#historia">História</a><a href="#controles">Controles</a></nav>
+  <a class="mini" href="#baixar">Baixar V2</a>
+</header>
+
 <main>
-<div class="filme" id="filme"><div class="palco">
-  <canvas id="tela" aria-hidden="true"></canvas>
-  <h1 aria-label="BODYCAM"><span aria-hidden="true" style="--n:0">B</span><span aria-hidden="true" style="--n:1">O</span><span aria-hidden="true" style="--n:2">D</span><span aria-hidden="true" style="--n:3">Y</span><span aria-hidden="true" style="--n:4">C</span><span aria-hidden="true" style="--n:5">A</span><span aria-hidden="true" style="--n:6">M</span></h1>
-  <div class="chamada"><div><p>Role a página para andar. O policial é você.</p><small>Grátis. 879 MB, Windows 10 ou 11.</small></div><div class="acoes"><a class="bt" href="https://github.com/pepedff/bodycam/releases/download/v1.0/BodyCam.rar">Baixar para Windows</a></div></div>
-  <p class="fala">Um guarda florestal sumiu ontem à noite.</p>
-  <p class="fala">Você é a Unidade 07, no seu primeiro dia.</p>
-  <p class="fala">Tudo o que acontece passa pela câmera no seu peito.</p>
-  <div class="cap"><time>06:32</time><h2>Primeiro turno</h2><p>Vista o colete, bata o ponto e pegue sua pistola na armaria. A delegada Rocha tem um caso esperando.</p></div>
-  <div class="cap"><time>07:25</time><h2>Desaparecido na mata</h2><p>O último sinal do rádio de Elias veio da trilha norte. Procure o que ele deixou para trás. Alguém ainda está por perto.</p></div>
-  <div class="cap"><time>09:10</time><h2>A casa branca</h2><p>Os vizinhos ouviram gritos. O reforço vai demorar, então quem entra primeiro é você.</p></div>
-  <div class="cap"><time>16:48</time><h2>O navio na baía</h2><p>Caixas marcadas com uma âncora e um navio pronto para partir. O caso termina no cais.</p></div>
-  <nav class="fita" aria-label="Capítulos da história"><a href="#filme" data-c="0">06:32<span>Primeiro turno</span></a><a href="#filme" data-c="1">07:25<span>Desaparecido na mata</span></a><a href="#filme" data-c="2">09:10<span>A casa branca</span></a><a href="#filme" data-c="3">16:48<span>O navio na baía</span></a></nav>
-</div></div>
+<!-- ============ abertura: a rolagem recarrega a arma ============ -->
+<section class="cena" id="inicio" aria-label="Abertura">
+  <div class="palco" id="palco">
+    <img class="fundo" id="fundo" src="img/fundo.webp" width="1920" height="1080" alt="Trilha na floresta com neblina, vista pela câmera corporal">
+    <div class="nevoa" aria-hidden="true"></div>
+    <h1 class="titulo" id="titulo"><span class="l1">UNIDADE</span> <span class="l2">07</span></h1>
+    <div class="ver v1" id="v1" aria-hidden="true">V1</div>
+    <div class="ver v2" id="v2" aria-hidden="true">V2</div>
+    <canvas class="maos" id="maos" aria-hidden="true"></canvas>
+    <div class="lente" aria-hidden="true"></div>
 
-<section class="voz" id="voz">
-  <img src="img/cais.webp" loading="lazy" width="1600" height="900" alt="Três suspeitos armados num cais de madeira, com um navio antigo ao fundo">
-  <div>
-    <h2>Grite antes de atirar</h2>
-    <div class="radio"><button id="grito" type="button" aria-label="Gritar: Polícia! Mãos para cima!">T</button><canvas id="onda" aria-hidden="true"></canvas></div>
-    <p>Aperte T, aqui ou no teclado, e solte a voz da Unidade 07. No jogo, alguns suspeitos se rendem na hora. O relatório do turno conta quem você não precisava ter baleado.</p>
+    <div class="chamada" id="chamada">
+      <p class="selo"><b>V2</b><span>— NOVA ATUALIZAÇÃO</span></p>
+      <p class="sub">Você é o policial. Tudo passa pela câmera no seu peito.</p>
+      <div class="acoes">
+        <a class="bt" data-baixar href="https://github.com/pepedff/bodycam/releases/download/v2.0/unidade.07.V2.zip"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg></i><span>Baixar Unidade 07 V2</span></a>
+        <p class="ficha">Grátis. 982 MB em .zip<br>Windows 10 ou 11, 64 bits</p>
+      </div>
+    </div>
+    <button class="tecla-r" id="recarrega" type="button"><kbd>R</kbd><span>Recarregar</span></button>
+
+    <p class="legenda" data-de=".10" data-ate=".40">Sai a V1.</p>
+    <p class="legenda" data-de=".47" data-ate=".70">Entra a V2.</p>
+    <p class="legenda" data-de=".78" data-ate="2">Ferrolho puxado. <a href="#novidades">Veja o que mudou</a></p>
+    <div class="trilho" aria-hidden="true"><i id="trilho"></i></div>
   </div>
 </section>
 
-<section>
-  <h2>Fora da história</h2>
-  <div class="modos">
-    <article><img src="img/floresta.webp" loading="lazy" width="1600" height="900" alt=""><div><h3>Patrulha</h3><p>Ande pela floresta, pela praia ou pela casa, sem inimigos.</p></div></article>
-    <article><img src="img/morte.webp" loading="lazy" width="1600" height="900" alt=""><div><h3>Modo morte</h3><p>Os inimigos não param de chegar. Veja até onde você aguenta.</p></div></article>
-    <article><img src="img/casa.webp" loading="lazy" width="1600" height="900" alt=""><div><h3>Multiplayer</h3><p>Abra uma sala e chame um amigo pelo endereço IP. Ainda em fase de testes.</p></div></article>
+<!-- ============ aviso da V2 ============ -->
+<section class="aviso-v2" id="novidades">
+  <div class="cx">
+    <div class="anuncio">
+      <h2>Esta é a V2, a segunda versão do jogo</h2>
+      <div>
+        <p>Acabou de sair, em 24 de dezembro de 2026. As fases, a recarga, o menu e o modo online mudaram. Se você já tem a V1, baixe de novo: as duas não jogam juntas.</p>
+        <a class="seta" href="#mudou">Ver tudo o que mudou</a>
+      </div>
+    </div>
   </div>
-</section>
 
-<section class="teclado" id="teclado">
-  <div><h2>Treine no seu teclado</h2><p class="intro">Aperte as teclas de verdade ou toque nelas aqui.</p><p class="dito" id="dito" role="status">W: andar</p></div>
-  <div class="teclas">
-    <div><button data-k="q" data-a="inclinar para a esquerda">Q</button><button data-k="w" data-a="andar" class="on">W</button><button data-k="e" data-a="inclinar para a direita">E</button><button data-k="r" data-a="recarregar">R</button><button data-k="t" data-a="gritar “Polícia!”">T</button></div>
-    <div><button data-k="a" data-a="ir para a esquerda">A</button><button data-k="s" data-a="andar para trás">S</button><button data-k="d" data-a="ir para a direita">D</button><button data-k="f" data-a="lanterna">F</button><button data-k="g" data-a="algemar e examinar">G</button></div>
-    <div><button data-k="shift" data-a="correr" class="larga">Shift</button><button data-k="control" data-a="agachar" class="larga">Ctrl</button><button data-k="v" data-a="arma ou punhos">V</button></div>
+  <div class="compara" id="compara" style="--x:50%">
+    <div class="cabeca"><p>Mesmo lugar, mesma câmera. Arraste para comparar.</p><div class="abas" role="group" aria-label="Escolha o local"><button type="button" aria-pressed="true" data-l="floresta">Floresta</button><button type="button" aria-pressed="false" data-l="praia">Praia</button></div></div>
+    <div class="quadro">
+      <img id="cmp2" src="img/floresta-v2.webp" width="1280" height="720" loading="lazy" alt="Floresta na V2">
+      <img id="cmp1" class="velha" src="img/floresta-v1.webp" width="1280" height="720" loading="lazy" alt="O mesmo ponto da floresta na V1">
+      <b class="et e1" aria-hidden="true">V1</b><b class="et e2" aria-hidden="true">V2</b>
+      <span class="fio" aria-hidden="true"><i></i></span>
+      <input type="range" min="0" max="100" value="50" step=".1" id="fio" aria-label="Comparar a V1 com a V2">
+    </div>
   </div>
-</section>
 
-<section class="baixar" id="baixar">
-  <div>
-    <h2>Seu turno começa às 06:32</h2>
-    <p class="intro">O jogo é grátis e roda no computador. Se você está no celular, mande o link para o seu PC.</p>
-    <div class="acoes"><a class="bt" href="https://github.com/pepedff/bodycam/releases/download/v1.0/BodyCam.rar">Baixar para Windows</a><button class="bt leve" id="enviar" type="button">Compartilhar o link</button></div>
-    <p class="aviso" id="aviso" role="status"></p>
-  </div>
-  <div>
-    <h3>Como instalar</h3>
-    <ol>
-      <li>Baixe o arquivo <strong>BodyCam.rar</strong> (879 MB).</li>
-      <li>Extraia tudo para uma pasta nova. No Windows 10, use o WinRAR ou o 7-Zip.</li>
-      <li>Abra <strong>Bodycam.exe</strong> e deixe as outras pastas ao lado dele.</li>
-      <li>O jogo não tem assinatura digital, então o Windows pode mostrar um aviso ao abrir.</li>
+  <div class="cx mudou" id="mudou">
+    <h2>O que há de novo</h2>
+    <ol class="lista">
+      <li class="tem"><div><h3>Recarga feita do zero</h3><p>A mão tira o pente, guarda, pega outro, encaixa e puxa o ferrolho. Os dedos seguram o pente de verdade.</p></div><video data-v="recarga" muted loop playsinline preload="none" data-capa="img/recarga.webp" width="960" height="540" aria-label="Recarga da V2 dentro do jogo"></video><noscript><img src="img/recarga.webp" width="1280" height="720" alt="Recarga da V2 dentro do jogo"></noscript></li>
+      <li class="tem"><div><h3>Mão na câmera</h3><p>De vez em quando o policial leva a mão ao peito e ajeita a câmera, e a imagem treme junto.</p></div><img src="img/ajuste.webp" width="960" height="540" loading="lazy" alt="Mão enluvada chegando perto da lente da câmera"></li>
+      <li class="tem"><div><h3>Menu novo</h3><p>O cenário aparece ao vivo atrás do menu, com bússola e a hora do seu computador. Cada fase tem sua foto.</p></div><img src="img/menu.webp" width="1280" height="720" loading="lazy" alt="Menu principal da V2"></li>
+      <li><div><h3>Floresta mais real</h3><p>Mais mudas, galhos e folhas no chão, neblina entre as árvores e sombras das copas na trilha.</p></div></li>
+      <li><div><h3>Praia refeita</h3><p>Água com ondas e espuma nas pedras, areia com sombra das palmeiras e montanhas ao fundo.</p></div></li>
+      <li><div><h3>Online sem programa extra</h3><p>Crie uma sala e passe o código. Não precisa mais de Radmin nem de saber o IP.</p></div></li>
+      <li><div><h3>Luz e lente novas</h3><p>Sol, sombras e cores ajustados em todas as fases, e a lente borra bem menos nas laterais da imagem.</p></div></li>
+      <li><div><h3>Luvas e mangas com material novo</h3><p>Couro e tecido refeitos, com trama, dobras gastas e poeira, porque são o que você mais vê.</p></div></li>
     </ol>
-    <h3>O que precisa</h3>
-    <ul><li>Windows 10 ou 11, 64 bits</li><li>Placa de vídeo com DirectX 12</li><li>Feito e testado numa RTX 3050 de 8 GB</li></ul>
+  </div>
+</section>
+
+<!-- ============ online ============ -->
+<section class="online" id="online">
+  <div class="cx">
+    <h2>Mande o código. Seu amigo entra.</h2>
+    <p class="intro">Até 8 jogadores, todos contra todos. Quem cai volta em 5 segundos. O modo online é novo e ainda está em fase de testes.</p>
+    <div class="codigo" id="codigo" role="img" aria-label="Exemplo de código de sala com cinco letras e números"><span>K</span><span>7</span><span>R</span><span>2</span><span>X</span></div>
+    <div class="passos">
+      <div><h3>Quem cria</h3><p>Abra <b>Multiplayer</b> e depois <b>Criar sala</b>. Escolha o local e quem pode entrar: qualquer pessoa ou só quem tem o código.</p></div>
+      <div><h3>Quem entra</h3><p>Abra <b>Multiplayer</b> e depois <b>Entrar</b>. Digite o código que recebeu ou escolha uma sala aberta da lista.</p></div>
+      <div><h3>Sem internet</h3><p>Na mesma casa, use <b>Rede local</b> e entre pelo endereço do computador que criou a sala.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ locais ============ -->
+<section class="locais" id="locais">
+  <div class="cx"><h2>Três lugares para patrulhar</h2><p class="intro">Imagens gravadas dentro do jogo. No Jogo Livre, escolha Patrulha para andar sem inimigos ou Modo Morte para enfrentar até cinco suspeitos armados por vez.</p></div>
+  <div class="fitas">
+    <figure class="larga"><video data-v="floresta" muted loop playsinline preload="none" data-capa="img/clipe-floresta.webp" width="1280" height="720" aria-label="Andando pela floresta"></video><noscript><img src="img/clipe-floresta.webp" width="1280" height="720" alt="Andando pela floresta"></noscript><figcaption>Floresta</figcaption></figure>
+    <figure><video data-v="praia" muted loop playsinline preload="none" data-capa="img/clipe-praia.webp" width="1280" height="720" aria-label="Andando pela praia"></video><noscript><img src="img/clipe-praia.webp" width="1280" height="720" alt="Andando pela praia"></noscript><figcaption>Praia</figcaption></figure>
+    <figure><video data-v="casa" muted loop playsinline preload="none" data-capa="img/clipe-casa.webp" width="1280" height="720" aria-label="Andando pela casa"></video><noscript><img src="img/clipe-casa.webp" width="1280" height="720" alt="Andando pela casa"></noscript><figcaption>Casa</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ história ============ -->
+<section class="historia" id="historia">
+  <div class="cx"><h2>Um turno, quatro casos</h2><p class="intro">Um guarda florestal sumiu ontem à noite. É o seu primeiro dia.</p></div>
+  <div class="casos">
+    <article tabindex="0"><img src="img/caso1.webp" width="960" height="540" loading="lazy" alt=""><div><time>06:32</time><h3>Primeiro turno</h3><p>Vista o colete, bata o ponto e pegue sua pistola. A delegada Rocha tem um caso esperando.</p></div></article>
+    <article tabindex="0"><img src="img/caso2.webp" width="960" height="540" loading="lazy" alt=""><div><time>07:25</time><h3>Desaparecido na mata</h3><p>O último sinal do rádio de Elias veio da trilha norte. Alguém ainda está por perto.</p></div></article>
+    <article tabindex="0"><img src="img/caso3.webp" width="960" height="540" loading="lazy" alt=""><div><time>09:10</time><h3>A casa branca</h3><p>Os vizinhos ouviram gritos. O reforço vai demorar, então quem entra primeiro é você.</p></div></article>
+    <article tabindex="0"><img src="img/caso4.webp" width="960" height="540" loading="lazy" alt=""><div><time>16:48</time><h3>O navio na baía</h3><p>Caixas marcadas com uma âncora e um navio pronto para partir. O caso termina no cais.</p></div></article>
+  </div>
+</section>
+
+<!-- ============ controles ============ -->
+<section class="controles" id="controles">
+  <div class="cx">
+    <div><h2>Treine as teclas</h2><p class="intro">Aperte no seu teclado ou toque aqui.</p><p class="dito" id="dito" role="status"><b>W</b> <span>andar</span></p><p class="intro mouse">No mouse, o botão esquerdo atira e o direito mira. Espaço pula. P ou Esc pausa.</p></div>
+    <div class="teclas">
+      <div><button type="button" data-k="q" data-a="inclinar para a esquerda">Q</button><button type="button" data-k="w" data-a="andar" class="on">W</button><button type="button" data-k="e" data-a="inclinar para a direita">E</button><button type="button" data-k="r" data-a="recarregar">R</button><button type="button" data-k="t" data-a="gritar “Polícia!” na História">T</button></div>
+      <div><button type="button" data-k="a" data-a="ir para a esquerda">A</button><button type="button" data-k="s" data-a="andar para trás">S</button><button type="button" data-k="d" data-a="ir para a direita">D</button><button type="button" data-k="f" data-a="lanterna">F</button><button type="button" data-k="g" data-a="algemar e examinar na História">G</button></div>
+      <div><button type="button" data-k="shift" data-a="correr" class="lg">Shift</button><button type="button" data-k="c" data-a="agachar">C</button><button type="button" data-k="v" data-a="arma ou punhos">V</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ baixar ============ -->
+<section class="baixar" id="baixar">
+  <div class="cx">
+    <div class="txt">
+      <h2>Baixe a V2</h2>
+      <p class="intro">O jogo é grátis. Se você está no celular, mande o link para o seu computador.</p>
+      <div class="acoes">
+        <a class="bt escuro" data-baixar href="https://github.com/pepedff/bodycam/releases/download/v2.0/unidade.07.V2.zip"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg></i><span>Baixar Unidade 07 V2</span></a>
+        <button class="leve" id="enviar" type="button">Copiar o link do site</button>
+      </div>
+      <p class="estado" id="estado" role="status"></p>
+      <dl>
+        <div><dt>Versão</dt><dd>V2</dd></div>
+        <div><dt>Arquivo</dt><dd>.zip</dd></div>
+        <div><dt>Tamanho</dt><dd>982 MB</dd></div>
+        <div><dt>Sistema</dt><dd>Windows 10 ou 11</dd></div>
+      </dl>
+    </div>
+    <img class="arma" src="img/arma.webp" width="1148" height="650" loading="lazy" alt="Mãos com luvas encaixando o pente na pistola">
+  </div>
+</section>
+
+<section class="instalar">
+  <div class="cx">
+    <div><h2>Como instalar</h2>
+      <ol>
+        <li>Baixe o <b>unidade.07.V2.zip</b>.</li>
+        <li>Clique nele com o botão direito e escolha <b>Extrair tudo</b>.</li>
+        <li>Entre na pasta <b>Unidade 07 V2</b> e abra <b>Bodycam.exe</b>. Deixe as outras pastas ao lado dele.</li>
+        <li>O jogo não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez.</li>
+      </ol>
+    </div>
+    <div><h2>O que precisa</h2>
+      <ul><li>Windows 10 ou 11, 64 bits</li><li>Placa de vídeo com DirectX 12</li><li>Uns 2,5 GB livres para baixar e extrair</li><li>Feito e testado numa RTX 3050 de 8 GB</li></ul>
+      <details><summary>Conferir se o arquivo veio inteiro</summary><p>O SHA-256 do .zip é:</p><code>80838b5282ac6d55b6b675692602e459995c8fce594614c29ed6d6044b9737f9</code></details>
+    </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer><div class="cx">
+  <nav aria-label="Seções, no rodapé"><a href="#novidades">Novidades</a><a href="#online">Online</a><a href="#locais">Locais</a><a href="#historia">História</a><a href="#controles">Controles</a></nav>
   <p>Feito por <a href="https://github.com/pepedff">pepedff</a>. Projeto independente, sem ligação com o jogo Bodycam vendido na Steam.</p>
   <p>Vários modelos e texturas são do <a href="https://polyhaven.com">Poly Haven</a> (CC0). Este jogo usa a Unreal® Engine. Unreal® é uma marca da Epic Games, Inc. nos Estados Unidos e em outros países.</p>
-</footer>
-
-<script>
-const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=matchMedia('(max-width:820px)').matches;
-const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),faixa=(x,a,b)=>lim((x-a)/(b-a)),suave=x=>x*x*(3-2*x);
-
-/* ---------- filme ---------- */
-// cada parte: pasta dos quadros, primeiro e último quadro, onde começa e termina na rolagem
-const TOTAL={'praia': 110, 'delegacia': 73, 'floresta': 49, 'casa': 40},SUBIDA=13;
-const PARTES=[
-  {d:'praia',a:SUBIDA,b:62,i:0,f:.28},
-  {d:'delegacia',a:0,b:TOTAL.delegacia-1,i:.28,f:.46},
-  {d:'floresta',a:0,b:TOTAL.floresta-1,i:.46,f:.64},
-  {d:'casa',a:0,b:TOTAL.casa-1,i:.64,f:.82},
-  {d:'praia',a:62,b:TOTAL.praia-1,i:.82,f:1}];
-const quadros={},fila=[];let vivos=0,atual=0,rolou=false;
-for(const d in TOTAL)quadros[d]=Array(TOTAL[d]).fill(null);
-const passo=cel?2:1;
-function pede(d,n){if(n%passo&&n>SUBIDA)n-=n%passo;const q=quadros[d];if(q[n]===null){q[n]=0;fila.push([d,n])}}
-function lista(p,de){for(const s of [8,4,2,1])for(let n=p.a;n<=p.b;n+=s)if(!de||s>=de)pede(p.d,n)}
-function anda(){
-  while(vivos<6&&fila.length){
-    let k=fila.findIndex(x=>x[0]===PARTES[atual].d);if(k<0)k=0;
-    const [d,n]=fila.splice(k,1)[0],im=new Image();vivos++;
-    im.onload=()=>{quadros[d][n]=im;vivos--;suja=true;anda()};im.onerror=()=>{vivos--;anda()};
-    im.src=`filme/${cel?'m':'g'}/${d}/${String(n).padStart(3,'0')}.webp`;
-  }
-}
-function acha(d,n){const q=quadros[d];for(let k=0;k<q.length;k++){if(q[n-k])return q[n-k];if(q[n+k])return q[n+k]}}
-
-const tela=$('#tela'),gl=tela.getContext('webgl',{alpha:true,antialias:false});let U={},suja=true;
-if(gl){
-  const mk=(t,c)=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);return s},pg=gl.createProgram();
-  gl.attachShader(pg,mk(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(pg,mk(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D q;uniform vec2 r,m;uniform float g,t,z;
-  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-  void main(){float a=r.x/r.y,k=1.7778;vec2 s=(a>k?vec2(1.,k/a):vec2(a/k,1.))*z;
-  float f=floor(t*22.),l=floor(v.y*34.),n=h(vec2(l,f));vec2 c=(v-.5)*s+.5+m;
-  c.x+=(n-.5)*g*.55*step(.45,h(vec2(l*3.1,f)));c.y+=g*g*.08*sin(t*30.);c=clamp(c,.001,.999);
-  float d=g*.035;vec3 o=vec3(texture2D(q,c+vec2(d,0.)).r,texture2D(q,c).g,texture2D(q,c-vec2(d,0.)).b);
-  float e=h(floor(v*r/2.)+fract(t)*91.);o=mix(o,vec3(e*.8),g*g*.75);o*=1.-g*.35*step(.5,fract(v.y*r.y/4.));
-  gl_FragColor=vec4(o,1.);}`));
-  gl.linkProgram(pg);gl.useProgram(pg);
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pg,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pg,'p'),2,gl.FLOAT,false,0,0);
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-  for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
-  for(const u of 'rmgtz')U[u]=gl.getUniformLocation(pg,u);
-}
-let filme=$('#filme'),palco=$('.palco'),titulo=$('h1'),chamada=$('.chamada'),falas=$$('.fala'),caps=$$('.cap'),links=$$('.fita a'),pilha=$('.pilha b'),hora=$('#hora'),visor=$('.visor');
-const HORAS=[392,445,550,1008,1080],z2=n=>String(n).padStart(2,'0');
-let P=0,mx=0,my=0,lx=0,ly=0,ult=null,abertura=calmo?1:0,ini=0,marca='';
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
-function mostra(e,o){e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'}
-function quadro(t){
-  requestAnimationFrame(quadro);
-  const cx=filme.getBoundingClientRect(),alt=innerHeight,alvo=lim(-cx.top/(cx.height-alt));
-  visor.classList.toggle('cheio',cx.bottom<alt*.5);
-  relogio(alvo);
-  if(cx.bottom<-50)return;
-  P+=(alvo-P)*(calmo?1:.13);if(Math.abs(alvo-P)<1e-5)P=alvo;
-  if(alvo>.004&&!rolou){rolou=true;PARTES.slice(1).forEach(p=>lista(p,8));PARTES.slice(1).forEach(p=>lista(p));anda()}
-  let i=PARTES.findIndex(p=>P<p.f);if(i<0)i=4;atual=i;
-  const p=PARTES[i],x=faixa(P,p.i,p.f);
-  let n=Math.round(p.a+(p.b-p.a)*x);
-  // ao abrir a página o policial levanta a câmera do chão
-  if(i===0&&abertura<1){
-    const pronto=quadros.praia.slice(0,SUBIDA+1).filter((q,k)=>q||k%passo).length>SUBIDA;
-    if(P>.01)abertura=1;else if(pronto){ini||=t;abertura=lim((t-ini)/1500);n=Math.round(SUBIDA*suave(abertura))}else n=SUBIDA;
-  }
-  // sinal falha na troca de cena
-  let g=0;if(!calmo)for(const c of PARTES.slice(1))g=Math.max(g,1-lim(Math.abs(P-c.i)/.011));
-  if(i===0&&abertura>0&&abertura<.12&&!calmo)g=Math.max(g,1-abertura/.12);
-  const q=acha(p.d,n);
-  if(gl&&q){
-    const dp=Math.min(devicePixelRatio||1,1.75),w=Math.round(tela.clientWidth*dp),h=Math.round(tela.clientHeight*dp);
-    if(tela.width!==w||tela.height!==h){tela.width=w;tela.height=h;gl.viewport(0,0,w,h)}
-    if(q!==ult){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,q);ult=q}
-    lx+=(mx-lx)*.07;ly+=(my-ly)*.07;const s=calmo?0:1;
-    gl.uniform2f(U.r,w,h);gl.uniform2f(U.m,s*(lx*.05+Math.sin(t/1900)*.004),s*(ly*.05+Math.sin(t/1250)*.005));
-    gl.uniform1f(U.g,g);gl.uniform1f(U.t,(t/1000)%100);gl.uniform1f(U.z,.93);gl.drawArrays(gl.TRIANGLES,0,3);
-  }
-  // o título fica parado no mundo e você passa por dentro dele
-  const v=faixa(P,0,.085);titulo.style.transform=calmo?'':`scale(${1/(1-v*.9)})`;mostra(titulo,1-faixa(v,.62,1));
-  mostra(chamada,1-faixa(P,.004,.03));palco.style.setProperty('--abre',1-faixa(P,.004,.04));
-  falas.forEach((f,k)=>{const a=.09+k*.06;mostra(f,Math.min(faixa(P,a,a+.008),1-faixa(P,a+.05,a+.058)))});
-  let cap=0;caps.forEach((c,k)=>{const q=PARTES[k+1],o=Math.min(faixa(P,q.i+.016,q.i+.03),k===3?1:1-faixa(P,q.f-.024,q.f-.012));mostra(c,o);cap=Math.max(cap,o);if(!calmo)c.style.transform=`translateY(${(1-faixa(P,q.i+.016,q.i+.045))*46}px)`;
-    const tm=c.firstChild,fim=tm.dataset.h||=tm.textContent,r=faixa(P,q.i+.016,q.i+.05);const tx=r<1&&!calmo?fim.replace(/\d/g,(d,j)=>r*5>j?d:Math.floor(Math.random()*10)):fim;if(tm.textContent!==tx)tm.textContent=tx});
-  palco.style.setProperty('--cap',cap);
-  $('.fita').style.setProperty('--p',faixa(P,.28,1));mostra($('.fita'),faixa(P,.24,.28));
-  links.forEach((l,k)=>k===i-1?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
-  passos(i,n,g);
-}
-function relogio(a){
-  let m=392;if(a>.28){const k=Math.min(3,Math.floor((a-.28)/.18));m=HORAS[k]+(HORAS[k+1]-HORAS[k])*suave(faixa((a-.28)/.18-k,0,1))}
-  const s=Math.floor(m*60),tx=z2(Math.floor(s/3600))+':'+z2(Math.floor(s/60)%60)+':'+z2(s%60);
-  if(tx!==marca){marca=hora.textContent=tx;pilha.style.setProperty('--carga',Math.round(100-a*78)+'%')}
-}
-links.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();const p=PARTES[+l.dataset.c+1],f=filme.getBoundingClientRect();scrollTo({top:scrollY+f.top+(f.height-innerHeight)*(p.i+.055),behavior:calmo?'auto':'smooth'})}));
-for(let n=0;n<=SUBIDA;n++)pede('praia',n);lista(PARTES[0]);anda();requestAnimationFrame(quadro);
-
-/* ---------- som ---------- */
-let ac,mestre,an,ligado=false,ultPasso=0,lado=0;const sons={};
-function audio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();mestre=ac.createGain();mestre.connect(ac.destination);an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.6;an.connect(mestre)}ac.resume();return ac}
-async function pega(n){return sons[n]||=fetch(`som/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))}
-async function toca(n,vol=1,laco=false,destino){audio();try{const b=await pega(n),s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=laco;g.gain.value=vol;s.connect(g).connect(destino||mestre);s.start();return s}catch(e){}}
-let mata;const som=$('#som');
-som.addEventListener('click',async()=>{ligado=!ligado;som.setAttribute('aria-pressed',ligado);som.textContent=ligado?'Som ligado':'Ligar som';if(ligado){mata=toca('ambiente',.5,true)}else{(await mata)?.stop()}});
-function passos(i,n,g){if(!ligado)return;const k=i*1000+Math.floor(n/5);if(k!==ultPasso){ultPasso=k;lado=lado%3+1;toca('passo'+lado,.55)}if(g>.6&&!passos.c){passos.c=1;toca('chiado',.25)}if(g===0)passos.c=0}
-
-/* ---------- grito ---------- */
-const voz=$('#voz'),onda=$('#onda'),ox=onda.getContext('2d');let vez=0,ate=0;
-function risca(){
-  const w=onda.width=onda.clientWidth*2,h=onda.height=onda.clientHeight*2,n=Math.floor(w/20),d=new Uint8Array(64);if(an)an.getByteFrequencyData(d);
-  ox.fillStyle='#ffb04a';for(let k=0;k<n;k++){const v=d[Math.floor(Math.abs(k/n-.5)*70)]/255,a=Math.max(6,v*v*h*1.25);ox.fillRect(k*20,(h-a)/2,9,a)}
-  if(performance.now()<ate)requestAnimationFrame(risca);
-}
-risca();addEventListener('resize',risca);
-function grita(){voz.classList.remove('grita');void voz.offsetWidth;voz.classList.add('grita');setTimeout(()=>voz.classList.remove('grita'),600);audio();vez=vez%2+1;toca('grito'+vez,1,false,an);ate=performance.now()+3200;risca()}
-$('#grito').addEventListener('click',grita);
-
-/* ---------- teclado ---------- */
-const teclas=$$('.teclas button'),dito=$('#dito'),treino=$('#teclado');
-const vejo=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight*.7&&r.bottom>innerHeight*.3};
-function bate(k){const b=teclas.find(x=>x.dataset.k===k);if(!b)return;teclas.forEach(x=>x.classList.toggle('on',x===b));dito.textContent=b.textContent+': '+b.dataset.a;if(k==='t')grita();else if(k==='r')toca('recarga',.7);else if('wasd'.includes(k)||k==='shift'){lado=lado%3+1;toca('passo'+lado,.6)}else if(k==='g')toca('algema',.7);else toca('clique',.5)}
-teclas.forEach(b=>b.addEventListener('click',()=>bate(b.dataset.k)));
-addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.metaKey||(e.ctrlKey&&e.key!=='Control'))return;const k=e.key.toLowerCase();if(vejo(treino))bate(k);else if(k==='t'&&vejo(voz))grita()});
-
-/* ---------- compartilhar ---------- */
-const aviso=document.getElementById('aviso');
-document.getElementById('enviar').addEventListener('click',async()=>{
-  const url='https://pepedff.github.io/bodycam/';
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'BODYCAM',text:'Jogo grátis para Windows: um turno visto pela câmera do policial.',url})}catch(e){}return}
-  try{await navigator.clipboard.writeText(url);aviso.textContent='Link copiado. Agora é só colar na conversa.'}catch(e){aviso.textContent='Copie este link: '+url}
-});
-</script>
+</div></footer>
+<script src="site.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
