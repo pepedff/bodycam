@@ -16,13 +16,13 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ff6b1a'/><text x='16' y='23' font-family='Arial Narrow,Arial' font-weight='900' font-size='20' text-anchor='middle' fill='%23120a05'>07</text></svg>">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="preload" as="image" href="img/fundo.webp" fetchpriority="high">
-<link rel="preload" as="fetch" crossorigin href="maos/m/000.webp" media="(max-width:699px),(max-height:699px)">
-<link rel="preload" as="fetch" crossorigin href="maos/g/000.webp" media="(min-width:700px) and (min-height:700px)">
+<script>document.documentElement.classList.add("js");matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.add("antigo")</script>
+<link rel="preload" as="image" href="img/fundo.webp">
+<link rel="preload" as="image" href="v1/m/000.webp" media="(max-width:699px),(max-height:699px)">
+<link rel="preload" as="image" href="v1/g/000.webp" media="(min-width:700px) and (min-height:700px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Roboto+Mono:wght@500&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=7898e612">
 <noscript><style>video{display:none!important}noscript{display:block;order:-1}.fitas noscript img{width:100%;aspect-ratio:16/9;object-fit:cover}.fitas .larga noscript img{aspect-ratio:21/9}</style></noscript>
 </head>
 <body>
@@ -54,18 +54,16 @@
     </div>
     <button class="tecla-r" id="recarrega" type="button"><kbd>R</kbd><span>Recarregar</span></button>
 
-    <!-- a primeira versão, com o visual que ela tinha -->
-    <div class="velho" id="v1" aria-hidden="true">
-      <canvas id="filme"></canvas>
-      <div class="visor"><span><i></i>REC</span><span><time id="hora">06:32:00</time><em><b></b></em></span></div>
-      <p class="nome">BODYCAM</p>
-      <div class="cap"><b>V1</b><strong>A primeira versão</strong><span>O jogo ainda se chamava Bodycam.</span></div>
-      <div class="fita" id="fita"><span>06:32<u>Primeiro turno</u></span><span>07:25<u>Desaparecido na mata</u></span><span>09:10<u>A casa branca</u></span><span>16:48<u>O navio na baía</u></span></div>
-      <div class="tubo" id="tubo"></div>
+    <!-- o site abre com o visual da primeira versão e vira a V2 com a rolagem -->
+    <div class="velho" id="v1">
+      <canvas id="filme" aria-hidden="true"></canvas>
+      <div class="visor"><span aria-hidden="true"><i></i>REC</span><nav aria-label="Seções"><a href="#novidades">Novidades</a><a href="#online">Online</a><a href="#locais">Locais</a><a href="#historia">História</a><a href="#controles">Controles</a></nav><span aria-hidden="true"><time id="hora">06:32:00</time><em><b></b></em></span></div>
+      <p class="nome" role="img" aria-label="Bodycam"><span style="--n:0">B</span><span style="--n:1">O</span><span style="--n:2">D</span><span style="--n:3">Y</span><span style="--n:4">C</span><span style="--n:5">A</span><span style="--n:6">M</span></p>
+      <div class="chama1" id="chama1"><p>Role a página para andar. O policial é você.<small>Grátis. 982 MB, Windows 10 ou 11.</small></p><a class="bt1" data-baixar href="https://github.com/pepedff/bodycam/releases/download/v2.0/unidade.07.V2.zip"><span>Baixar Unidade 07 V2</span></a></div>
+      <div class="fita" id="fita" aria-hidden="true"><span>06:32<u>Primeiro turno</u></span><span>07:25<u>Desaparecido na mata</u></span><span>09:10<u>A casa branca</u></span><span>16:48<u>O navio na baía</u></span></div>
     </div>
-    <p class="legenda" data-de=".495" data-ate=".62">Sai a V1.</p>
-    <p class="legenda" data-de=".64" data-ate=".79">Entra a V2.</p>
-    <p class="legenda" data-de=".83" data-ate="2">Ferrolho puxado. <a href="#novidades">Veja o que mudou</a></p>
+    <p class="legenda" data-de=".41" data-ate=".52">Sai a V1.</p>
+    <p class="legenda" data-de=".53" data-ate=".73">Entra a V2.</p>
     <div class="trilho" aria-hidden="true"><i id="trilho"></i></div>
   </div>
 </section>
@@ -200,6 +198,6 @@
   <p>Feito por <a href="https://github.com/pepedff">pepedff</a>. Projeto independente, sem ligação com o jogo Bodycam vendido na Steam.</p>
   <p>Vários modelos e texturas são do <a href="https://polyhaven.com">Poly Haven</a> (CC0). Este jogo usa a Unreal® Engine. Unreal® é uma marca da Epic Games, Inc. nos Estados Unidos e em outros países.</p>
 </div></footer>
-<script src="site.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="site.js?v=6247bdbd" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

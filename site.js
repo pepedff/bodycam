@@ -16,7 +16,7 @@ function rolo(dir,N){
     janela(n=foco){foco=n;for(let k=0;k<N;k++){const d=Math.abs(k-n);if(d>16){if(im[k]){im[k].close();im[k]=null}}else if(d<=12&&bl[k]&&!im[k]&&!ab[k]){ab[k]=true;createImageBitmap(bl[k]).then(b=>{ab[k]=false;if(Math.abs(k-foco)>16&&r.acha(foco))b.close();else{im[k]=b;sujo=true}},()=>{ab[k]=false;bl[k]=0})}}}};
   return r}
 function puxa(){while(vivos<6&&fila.length){const [r,n,u]=fila.shift();vivos++;fetch(u).then(x=>x.ok?x.blob():Promise.reject()).then(b=>{r.bl[n]=b;r.janela()}).catch(()=>{}).finally(()=>{vivos--;puxa()})}}
-const maos=rolo('maos',N),praia=rolo('v1',40),filme=$('#filme'),fx=filme.getContext('2d'),nome=$('.nome'),fita=$('#fita'),tubo=$('#tubo'),hora=$('#hora');
+const maos=rolo('maos',N),praia=rolo('v1',40),filme=$('#filme'),fx=filme.getContext('2d'),nome=$('.nome'),fita=$('#fita'),chama1=$('#chama1'),raiz1=document.documentElement,hora=$('#hora');
 maos.pede(0);puxa();
 let pediu=false;const resto=()=>{if(pediu||calmo)return;pediu=true;for(let n=0;n<40;n+=5)praia.pede(n);for(const s of [8,4,2,1])for(let n=0;n<N;n+=s)maos.pede(n);for(let n=0;n<40;n++)praia.pede(n);puxa()};
 addEventListener('load',()=>setTimeout(resto,200));addEventListener('scroll',resto,{once:true,passive:true});
@@ -54,40 +54,38 @@ let n1=-1;
 function quadro(t){
   requestAnimationFrame(quadro);
   const r=cena.getBoundingClientRect(),A=innerHeight;
-  const alvo=calmo?0:lim(-r.top/(r.height-A));if(r.bottom<-40||ult<0){P=alvo;bateu=FIM*faixa(P,.36,.96)>2.16;if(r.bottom<-40){ult=-1;return}}
+  const alvo=calmo?1:lim(-r.top/(r.height-A));if(r.bottom<-40||ult<0){P=alvo;bateu=FIM*faixa(P,.26,.84)>2.16;if(r.bottom<-40){ult=-1;raiz1.classList.remove('antigo');return}}
   if(ult>=0&&P===alvo&&!toca0&&!solta&&!sujo&&Math.abs(mx-lx)+Math.abs(my-ly)<.002)return;P+=(alvo-P)*.2;if(Math.abs(alvo-P)<2e-4)P=alvo;
   const s=calmo?0:1;lx+=(mx-lx)*.06;ly+=(my-ly)*.06;
   const resp=0;
   // tempo da recarga: vem da rolagem ou da tecla R
-  let T=FIM*faixa(P,.36,.96),tecla=false;const Ts=T;
-  if(toca0){const k=Math.max(0,(t-toca0)/1000*1.05);if(k<FIM&&P<.035){T=Tr=k;tecla=true}else{if(k<FIM)solta=Tr;toca0=0;btR.classList.remove('on')}}
-  if(solta){solta*=.84;if(solta>T+.02)T=solta;else solta=0}
-  const n=Math.round(T/FIM*(N-1));
+  let T=FIM*faixa(P,.26,.84),tecla=false;const Ts=T;
+  if(toca0){const k=Math.max(0,(t-toca0)/1000*1.05);if(k<FIM&&P>.93){T=Tr=k;tecla=true}else{if(k<FIM)solta=Tr;toca0=0;btR.classList.remove('on')}}
+  if(solta){solta+=(T-solta)*.16;if(Math.abs(solta-T)>.02)T=solta;else solta=0}
+  const n=calmo?0:Math.round(T/FIM*(N-1));
   const mov=Math.abs(lx-mx)+Math.abs(ly-my)>.001||n!==ult||sujo;
   if(n!==ult)maos.janela(n);const novo=sujo;
   if(mov){desenha(n,-lx*34,-ly*16+resp+3);ult=n;sujo=false}
   fundo.style.transform=`translate3d(${lx*14}px,${ly*8}px,0) scale(${1+P*.05})`;
   // título principal sai, V1 cai junto com o pente, V2 sobe com o pente novo
-  const a=1-faixa(P,.006,.04);ve(chamada,a);ve(btR,a);chamada.style.transform=`translateY(${(1-a)*-30}px)`;
-  const ti=faixa(P,.012,.045);titulo.style.opacity=1-ti;titulo.style.visibility=ti<1?'visible':'hidden';titulo.style.transform=`translate3d(${lx*-8}px,${ly*-5-ti*50}px,0)`;
+  const a=faixa(P,.86,.915);ve(chamada,a);ve(btR,a);chamada.style.transform=`translateY(${(1-a)*34}px)`;
+  const ti=suave(faixa(P,.805,.88));titulo.style.opacity=ti;titulo.style.transform=`translate3d(${lx*-8}px,${ly*-5+(1-ti)*90}px,0)`;
   const M=tecla?0:Ts,cai=faixa(M,.1,.86),sobe=suave(faixa(M,1.22,1.72));
-  // o visual da primeira versão liga como um tubo antigo, anda, e cai junto com o pente
-  const lig=faixa(P,.035,.075),larga=suave(lim(lig/.4)),alta=suave(lim((lig-.35)/.65)),tem=!tecla&&lig>0&&cai<1;
-  v1.style.visibility=tem?'visible':'hidden';document.documentElement.classList.toggle('antigo',tem&&cai<.5&&lig>.5);
+  // o visual da primeira versão anda pela praia e cai junto com o pente
+  const tem=!calmo&&P<.5&&cai<1;v1.style.visibility=tem?'visible':'hidden';raiz1.classList.toggle('antigo',tem&&cai<.5);
   if(tem){
-    const k=faixa(P,.06,.40),q=Math.round(k*39);if(q!==n1||novo){praia.janela(q);anda(q);n1=q}
-    v1.style.clipPath=lig<1?`inset(${(1-alta)*49.7}% ${(1-larga)*50}%)`:'none';tubo.style.opacity=(1-alta)*.92;
+    const k=faixa(P,0,.34),q=Math.round(k*39);if(q!==n1||novo){praia.janela(q);anda(q);n1=q}
     v1.style.transform=`translate3d(0,${cai*cai*128}%,0) rotate(${cai*7}deg)`;
-    nome.style.transform=`scale(${1+k*.035})`;fita.style.setProperty('--p',k);hora.textContent='06:32:'+String(q).padStart(2,'0');
+    nome.style.transform=`scale(${1+k*.035})`;fita.style.opacity=faixa(P,.01,.05);fita.style.setProperty('--p',k);hora.textContent='06:32:'+String(q).padStart(2,'0');
   }
-  v2.style.visibility=!tecla&&sobe>0?'visible':'hidden';v2.style.transform=`translate3d(0,${(1-sobe)*120}%,0)`;
+const vai2=faixa(P,.76,.815);v2.style.visibility=!tecla&&sobe>0&&vai2<1?'visible':'hidden';v2.style.opacity=1-vai2;v2.style.transform=`translate3d(0,${(1-sobe)*120}%,0) scale(${1+vai2*vai2*.35})`;
   legs.forEach(l=>{const d=+l.dataset.de,f=+l.dataset.ate,o=calmo?0:Math.min(faixa(P,d,d+.03),1-faixa(P,f-.03,f));ve(l,o);l.style.transform=`translateY(${(1-faixa(P,d,d+.05))*34}px)`});
   trilho.style.transform=`scaleY(${P})`;
   const bate=T>2.16;if(bate&&!bateu&&!calmo){palco.classList.remove('treme');void palco.offsetWidth;palco.classList.add('treme')}bateu=bate;
 }
 requestAnimationFrame(quadro);
 palco.addEventListener('animationend',e=>{if(e.target===palco)palco.classList.remove('treme')});
-addEventListener('scroll',()=>{const y=scrollY,f=cena.offsetHeight-innerHeight;topo.classList.toggle('cheio',y>=f-1);if(Math.abs(y-ant)>3){desce=y>ant;ant=y}topo.classList.toggle('some',y>innerHeight*.25&&y<f-1||(y>f+innerHeight&&desce))},{passive:true});
+const cabeca=()=>{const y=scrollY,f=cena.offsetHeight-innerHeight;topo.classList.toggle('cheio',y>f+20);if(Math.abs(y-ant)>3){desce=y>ant;ant=y}topo.classList.toggle('some',!calmo&&y<f*.89||(y>f+innerHeight&&desce))};cabeca();addEventListener('scroll',cabeca,{passive:true});addEventListener('resize',cabeca);
 $$('.topo a').forEach(a=>a.addEventListener('focus',()=>topo.classList.remove('some')));
 
 /* ---------- rolagem macia e barra própria (só com mouse) ---------- */
@@ -113,7 +111,7 @@ if(!calmo&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 /* ---------- som ---------- */
 let ac;const sons={};
 async function som(n,v=.6){try{ac||=new(window.AudioContext||webkitAudioContext)();ac.resume();const b=await(sons[n]||=fetch(`som/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))),s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}catch(e){}}
-function recarrega(){resto();if(P<.035&&!calmo){toca0=performance.now();btR.classList.add('on')}som('recarga',.7)}
+function recarrega(){resto();if(P>.93&&!calmo){toca0=performance.now();btR.classList.add('on')}som('recarga',.7)}
 btR.addEventListener('click',recarrega);
 
 /* ---------- comparador V1 / V2 ---------- */
@@ -144,7 +142,7 @@ const vejo=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight*.7&&r.
 function bate(k){const b=teclas.find(x=>x.dataset.k===k);if(!b)return;teclas.forEach(x=>x.classList.toggle('on',x===b));$('b',dito).textContent=b.textContent;$('span',dito).textContent=b.dataset.a;
   if(k==='t'){vez=vez%2+1;som('grito'+vez,.9)}else if(k==='r')som('recarga',.7);else if('wasd'.includes(k)||k==='shift'){lado=lado%3+1;som('passo'+lado)}else if(k==='g')som('algema',.7);else som('clique',.5)}
 teclas.forEach(b=>b.addEventListener('click',()=>bate(b.dataset.k)));
-addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.metaKey||(e.ctrlKey&&e.key!=='Control'))return;const k=e.key.toLowerCase();if(vejo(treino))bate(k);else if(k==='r'&&scrollY<innerHeight*.3)recarrega()});
+addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.metaKey||(e.ctrlKey&&e.key!=='Control'))return;const k=e.key.toLowerCase();if(vejo(treino))bate(k);else if(k==='r'&&P>.93&&cena.getBoundingClientRect().bottom>innerHeight*.5)recarrega()});
 
 /* ---------- baixar e compartilhar ---------- */
 const estado=$('#estado'),URLS='https://pepedff.github.io/bodycam/';
